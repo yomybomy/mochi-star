@@ -6,7 +6,7 @@ const KEY='mochi-star',MAX=10;
 const WATER=()=>({id:'water',n:'물 마시기',ic:'water',t:'n',g:2000,u:'ml',st:200,b:500,s:50});
 const MINE=()=>[WATER(),{id:'squat',n:'스쿼트',ic:'peach',t:'n',g:100,u:'회',st:10},{id:'walk',n:'걷기',ic:'shoe',t:'n',g:7000,u:'보',st:1000},ZUMBA(),{id:'cycle',n:'하늘자전거',ic:'bike',t:'n',g:100,u:'회',st:10},{id:'leg',n:'다리 마사지',ic:'leg'},{id:'foot',n:'지압판 밟기',ic:'foot',t:'n',g:10,u:'분',st:10},{id:'after',n:'밥 먹고 걷기',ic:'stroll'}];
 const ZUMBA=()=>({id:'zumba',n:'줌바',ic:'note',t:'n',g:30,u:'분',st:10,days:[3,5]});
-const SEED=()=>({v:1,tab:'home',gv:3,goals:MINE(),log:{},got:{},meals:{},foods:[],favf:[],diary:{},wgot:{},own:{},wear:{},put:{},pals:{},fx:'',sleep:{},ex:{},plan:{},lamp:null,deco:0,cur:0,wishes:[],done:[]});
+const SEED=()=>({v:1,tab:'home',gv:3,goals:MINE(),log:{},got:{},meals:{},foods:[],favf:[],diary:{},wgot:{},own:{},wear:{},put:{},pals:{},fx:'',sleep:{},ex:{},plan:{},info:{},lamp:null,deco:0,cur:0,wishes:[],done:[]});
 let S=SEED();S.gv=3;{const s=window.BOOT&&BOOT.s;if(s)S={...S,gv:1,...s,look:undefined}}
 const wideQ=matchMedia('(min-width:900px)'),wide=()=>wideQ.matches,tabOn=t=>wide()||S.tab===t;
 const save=()=>{try{DT=1}catch(e){}S.rv=Math.max(Date.now(),(S.rv||0)+1);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}return save.kv?save.kv(ok):ok};

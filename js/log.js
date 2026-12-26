@@ -29,7 +29,7 @@ Object.assign(ACT,{
   lmood:(d,b)=>{flush();const o=b.getBoundingClientRect(),was=S.diary[LK]?.mo===d.m;setDiary(LK,{mo:was?'':d.m},{x:o.x+o.width/2,y:o.y+20});const m=LM.m;if(!was){if(d.m==='joy')m.do('excited');else if(d.m==='good')m.do('joy');else if(d.m==='tired')m.do('yawn');else{m.pet=1.2;fxAt(LM,'heart',2);if(d.m!=='calm')say(d.m==='sad'?'토닥토닥, 옆에 있을게':'후우, 같이 숨 쉬자')}}logDraw()},
   phdel:()=>{flush();const k=LK,p=S.diary[k].ph;setDiary(k,{ph:''});dropPh(p);logDraw();say('사진을 뺐어요',4500,()=>{setDiary(k,{ph:p});logDraw()})},
   ddel:()=>{flush();const k=LK,o=S.diary[k];setDiary(k,{mo:'',tx:'',ph:''});if(o.ph)dropPh(o.ph);logDraw();say('일기를 지웠어요',4500,()=>{setDiary(k,o);logDraw()})},
-  mrm:d=>{const k=LK,m=d.m,o=S.meals[k][m];delete S.meals[k][m];if(!Object.keys(S.meals[k]).length)delete S.meals[k];star1(k,'m:'+m[0],ents(k,m[0]).length>0);goals();say(`${slotN(m)} 기록을 지웠어요`,4500,()=>{(S.meals[k]||(S.meals[k]={}))[m]=o;star1(k,'m:'+m[0],true);goals()})}
+  mrm:d=>{const k=LK,m=d.m,o=S.meals[k][m];delete S.meals[k][m];if(!Object.keys(S.meals[k]).length)delete S.meals[k];star1(k,'m:'+m[0],fed(k,m[0]));goals();say(`${slotN(m)} 기록을 지웠어요`,4500,()=>{(S.meals[k]||(S.meals[k]={}))[m]=o;star1(k,'m:'+m[0],fed(k,m[0]));goals()})}
 });
 
 /* 저장되기 직전에 창이 닫혔다면 쓰던 글을 되살린다 */
