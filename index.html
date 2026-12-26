@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모찌의 별 모으기</title>
+<meta name="description" content="도트 토끼 모찌와 함께하는 하루 기록">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cfe0ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="모찌">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header><h1 id="ttl">오늘</h1><div class="deco" aria-label="꾸미기 별"><img data-ic="dstar" alt=""><span class="num" id="n-deco">0</span><small>꾸미기 별</small></div></header>
+  <main>
+   <section id="v-home">
+    <div id="hstage"><div id="hin"><canvas id="room" width="176" height="190" role="img" aria-label="하늘섬에 사는 모찌"></canvas><div class="hit hh" data-i="h"></div><p id="talk" aria-hidden="true"></p></div><div id="bub"></div><div id="gfp" hidden></div><p class="st1"><b>모찌</b><span id="mood"></span></p></div>
+    <div class="pad">
+      <div class="px box c3"><div class="wtc home"><ul class="gl0" id="wth"></ul></div></div>
+      <div class="px box"><section><div class="row hd"><h2 class="g">오늘의 목표</h2><span class="cap" id="gcnt"></span><button class="tx" id="ged" data-a="ged"></button></div><div id="gfb"></div><div id="gtools" hidden><button class="btn" data-a="gtpl">템플릿</button><button class="btn go" data-a="gadd">+ 항목 추가</button></div><ul id="goals" class="lines"></ul></section></div>
+      <div class="px box mhome"><section><div class="row hd"><h2 class="g">식단 기록하기</h2></div><div id="slots" class="slots"></div></section></div>
+     <div class="px box" id="bkr" hidden><section><b>기록을 파일로 한 번 저장해 둘까요?</b><div class="row"><button class="btn sm go" data-a="bk">백업하기</button><button class="btn sm" data-a="bkno">다음에</button></div></section></div>
+    </div>
+   </section>
+   <section id="v-log" hidden>
+    <div class="pad">
+     <div class="lcol">
+      <div class="px box"><div id="strip"></div></div>
+      <div class="duo"><div class="px box life c1"><div class="lc" id="slcard"><div class="row"><h2 class="g">잠</h2><label class="tx wk0"><span id="slk"></span><input type="time" id="slt" aria-label="일어난 시각"></label></div>
+        <div class="stage sk"><canvas id="sky" width="128" height="96" role="img" aria-label="구름 침대에서 자는 모찌"></canvas><div id="moon" role="slider" tabindex="0" aria-label="잔 시간" aria-valuemin="0" aria-valuemax="12"></div></div>
+        <div class="slr"><button class="qp" id="slm" data-a="sln" data-n="-0.25" aria-label="15분 빼기">−</button><p class="bigt" id="slh"></p><button class="qp" id="slp" data-a="sln" data-n="0.25" aria-label="15분 더하기">+</button></div><p class="ct sll"><span id="slw"></span><button class="tx" id="slx" data-a="slx">지우기</button></p><span id="slz" hidden></span></div></div><div class="px box life c2"><div class="lc" id="stcard"><div class="row"><h2 class="g">걸음</h2><button class="tx" data-a="stn">직접</button><button class="ib sp" data-a="cedit" data-c="step" aria-label="걸음 목표 고치기"><img data-ic="pen" alt=""></button></div><button class="btn w" id="stno" data-a="stnew">걷기 목표 만들기</button><div id="stbox"><div class="rg"><canvas id="ring" width="128" height="106" aria-hidden="true"></canvas><button id="stv" data-a="stp" data-n="1" aria-label="걸음 더하기"></button><div id="walker" role="slider" tabindex="0" aria-label="걸음 수" aria-valuemin="0"></div></div>
+        <div class="slr s2"><button class="qp" id="stm" data-a="stp" data-n="-1" aria-label="걸음 빼기">−</button><button class="btn go" id="stp" data-a="stp" data-n="1"></button></div><p class="ct sll" id="stw"></p></div></div></div></div>
+      <div class="px box life c3"><div class="lc wtc" id="wtcard" data-w0="1"><ul class="gl0" id="wtl"></ul></div></div>
+      <div class="px box life c4"><div class="lc" id="excard"><div class="row"><h2 class="g">운동</h2><span class="cap" id="exs"></span></div><div id="exk"></div>
+        <div class="exg"><div class="stage"><canvas id="gym" width="128" height="70" role="img" aria-label="함께 운동하는 모찌"></canvas></div><div class="exr"><button id="exv" data-a="exv" aria-label="시간 직접 입력"></button><p class="cap" id="exn"></p><div class="exb2"><button id="exm" aria-label="10분 빼기">−</button><button id="exp" aria-label="10분 더하기">+10분</button></div></div></div><div id="exw"></div></div></div>
+      <div class="px box" id="mdbx"><section id="wkm"></section></div>
+     </div>
+     <div class="rcol">
+      <div class="px box bk"><section><div class="row hd bh"><h2 class="g">기분과 일기</h2><button class="tx wop" data-a="wopen">넓게 쓰기</button></div><div class="wtop"><button class="ib" data-a="wmv" data-n="-1" aria-label="전날"><img data-ic="left" alt=""></button><b id="wday"></b><button class="ib" id="wnx" data-a="wmv" data-n="1" aria-label="다음 날"><img data-ic="right" alt=""></button><button class="btn sm" id="wto" data-a="wtod">오늘</button><span class="g"></span><button class="btn sm" data-a="wclose">닫기</button></div><div id="lbody"></div></section><aside id="wsd"><div class="stage"><canvas id="wcv" width="120" height="92" role="img" aria-label="옆에서 함께 일기를 쓰는 모찌"></canvas><div class="hit" data-i="w"></div></div><input id="wq" type="search" placeholder="일기에서 찾기" aria-label="일기에서 찾기" autocomplete="off"><div id="wls"></div></aside></div>
+      <div class="px box pcb" id="mbox"><section id="mlist"></section></div>
+      <div class="px box pcb" id="gwbx"><section id="gwk"></section></div>
+      <div class="px box" id="dbx"><section id="dbody"></section></div>
+      <div class="px box" id="pbox"><section><h2 class="t">지난 일기</h2><ul id="past"></ul></section></div>
+     </div>
+    </div>
+   </section>
+   <section id="v-gift" hidden><h2 class="sec">모으기</h2>
+    <div class="pad"><div class="seg" id="gseg"></div>
+      <div id="gw"><div class="px box"><section><div class="stage gst0"><canvas id="gst" width="104" height="96" role="img" aria-label="옷을 입어 보는 모찌"></canvas><div class="hit" data-i="g"></div></div><div class="row gb" id="gbuy"></div></section></div><div id="gwt"></div></div>
+      <div id="gi"><div class="px box"><div class="stage" id="gif0"><canvas id="isle" width="176" height="148" role="img" aria-label="꾸미는 중인 섬"></canvas><div id="gif"></div></div></div></div>
+      <div id="gbody"></div></div>
+   </section>
+   <section id="v-cal" hidden><h2 class="sec">달력</h2>
+    <div class="pad"><div class="px box"><section class="calb"><div class="row"><button class="ib" data-a="cmv" data-n="-1" aria-label="지난달"><img data-ic="left" alt=""></button><button class="g ld" data-a="cnow" id="cttl"></button><button class="ib" id="cnx" data-a="cmv" data-n="1" aria-label="다음 달"><img data-ic="right" alt=""></button></div><div class="cw"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div id="cgrid"></div><div id="ckey"></div><p class="cap ct" id="crec"></p></section></div>
+      <div class="px box"><section id="cday"></section></div>
+      <div class="px box" id="kbx"><section id="keep"></section></div></div>
+   </section>
+   <section id="v-wish" hidden><h2 class="sec">소원</h2>
+    <div class="wcol">
+    <div id="rail" tabindex="0" aria-label="소원 카드"></div>
+    <div class="dr"><button data-a="prev" aria-label="이전 소원"><img data-ic="left" alt=""></button><div id="dots"></div><button data-a="next" aria-label="다음 소원"><img data-ic="right" alt=""></button></div>
+    </div>
+    <div class="pad">
+      <div class="px box"><div id="today"></div></div>
+      <div class="slide px" id="sl" role="button" tabindex="0" aria-label="별을 오른쪽으로 밀어 소원에 주기"><div class="lane"><div id="trail"></div></div><span id="st"></span><div id="knob"><img data-ic="wstar" alt=""></div><img class="goal" data-ic="flower" alt="" id="goal"></div>
+      <div class="px box"><section><h2 class="t">올해의 소원 TOP 10<span id="n-top"></span></h2><ol id="top"></ol><button class="btn go w" data-a="add" style="margin-top:8px">소원 추가하기</button></section></div>
+      <div class="px box" id="dbox"><section id="done"></section></div>
+    </div>
+   </section>
+  </main>
+</div>
+<nav aria-label="메뉴"><div><p class="brand" aria-hidden="true">모찌의<br>별 모으기</p><button data-a="tab" data-t="home"><img data-ic="home" alt="">홈</button><button data-a="tab" data-t="log" class="nlog"><img data-ic="log" alt="">기록</button><button data-a="tab" data-t="wish"><img data-ic="wish" alt=""><i id="wbdg" hidden></i>소원</button><button data-a="tab" data-t="gift"><img data-ic="gift" alt="">모으기</button><button data-a="tab" data-t="cal"><img data-ic="cal" alt="">달력</button></div></nav>
+<div id="meal" hidden role="dialog" aria-modal="true" aria-label="식단 기록하기"><div id="mscroll"><div class="mhd"><h2>식단 기록하기</h2><span id="mday" class="cap g"></span><button class="btn sm" data-a="mclose">닫기</button></div>
+  <div class="ml0"><div class="seg" id="mseg"></div><div class="stage mst"><canvas id="table" width="168" height="108" role="img" aria-label="모찌의 식탁"></canvas></div>
+  <div id="mpick"></div><div id="mqty" hidden></div></div>
+  <div class="mr0"><input id="mq" type="search" placeholder="음식 찾기 또는 직접 쓰기" autocomplete="off" enterkeyhint="search" aria-label="음식 찾기"><div id="mcats"></div><div id="fgrid"></div>
+  <input id="mnote" maxlength="60" placeholder="메모 (없어도 돼요)" aria-label="메모"></div></div><div class="mft"><button class="btn go w" id="msave" data-a="msave"></button></div></div>
+<div id="sh" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="app.js"></script>
+</body>
+</html>

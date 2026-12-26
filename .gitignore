@@ -1,0 +1,7 @@
+# 개인 기록이 담긴 백업 파일은 절대 올리지 않는다
+*백업*
+*backup*
+*.json
+# 그 밖의 것
+.DS_Store
+node_modules/

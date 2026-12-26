@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "모찌의 별 모으기",
+  "short_name": "모찌",
+  "description": "도트 토끼 모찌와 함께하는 하루 기록",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6f1",
+  "theme_color": "#cfe0ff",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
