@@ -222,3 +222,15 @@ nav{border-top:1.5px solid #ddc4de}nav .on{background:#ffd3df;color:#8f2b52}.no{
 @media(min-width:1200px){.rb-c ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
 /* 걸음: 가운데 숫자를 누르면 바로 적는다 */
 #stv em{border-bottom:2px dotted #cf9fc0;padding-bottom:2px}
+/* ══ 식단: 양, 국물, 여러 번 먹은 간식 ══ */
+#msn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}#msn::-webkit-scrollbar{display:none}#msn .ch{flex:none;padding:0 11px;font-size:15px}#msn .nw{border-style:dashed}#msn[hidden],#mord[hidden]{display:none}
+.ch[aria-pressed=true]{background:#fff0c2;border-color:#edc55e}
+.seg button{position:relative}.dt{position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#e0709a}
+#mtm{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}#mtm label{display:flex;align-items:center;gap:8px;font-size:15px}#mtm input{width:auto;height:42px;font-size:16px;padding:0 10px}
+#mpick .ch small{color:#a5476f}
+#mord{display:flex;align-items:center;gap:6px}#mord small{flex:none;font-size:14px;color:var(--soft)}#mord button{flex:1 1 auto;min-height:40px;border:1.5px solid #e0c7de;border-radius:12px;background:#fffdf8;font-size:14.5px;padding:0 6px}
+#mord [aria-pressed=true],.qw [aria-pressed=true]{background:#fff0c2;border-color:#edc55e;font-weight:700}
+#mqty .qs+.qs,#mqty .qw+.qs,#mqty .qw{margin-top:6px}.qw{display:flex;gap:5px;align-items:center}.qw small{flex:0 0 42px;font-size:14px}.qw button{flex:1 1 auto;min-width:0;min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;padding:0 3px;white-space:nowrap}
+.q2 button:disabled{opacity:.4}.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}.qg button{min-width:0;padding:0 4px}
+@media(max-width:360px){.mft .qs button{font-size:12.5px;padding:0 2px}.qw small{flex-basis:36px;font-size:13px}.qw button{font-size:13px}#mord button{font-size:13px;padding:0 4px}#mtm label{white-space:nowrap}}
+@media(min-width:900px) and (max-height:1000px){#meal .mst{width:min(100%,280px);margin:0 auto}}
