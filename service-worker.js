@@ -1,6 +1,6 @@
 /* 앱 파일을 기기에 담아 두어 인터넷 없이도 열리게 한다. 기록은 여기서 다루지 않는다.
    VERSION과 FILES는 `node bump.mjs`가 채운다. 앱 파일을 고쳤으면 올리기 전에 꼭 실행한다. */
-const VERSION = 'eb1392e9f0';
+const VERSION = '60568cc3f4';
 const FILES = [
   "./",
   "app.js",
@@ -22,6 +22,7 @@ const FILES = [
   "js/life.js",
   "js/live.js",
   "js/log.js",
+  "js/look.js",
   "js/meal.js",
   "js/mochi.js",
   "js/pwa.js",
