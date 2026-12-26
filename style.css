@@ -211,3 +211,14 @@ nav{border-top:1.5px solid #ddc4de}nav .on{background:#ffd3df;color:#8f2b52}.no{
 #keep{display:grid;gap:10px}#keep .t{margin:0}.kr{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}.kr .btn{white-space:nowrap}#keep summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#a02f5f;font-size:16px}.sn{display:flex;align-items:center;width:100%;text-align:left;min-height:54px;border-top:1.5px solid #ecdceb;padding:6px 0}.sn small,#sh .btn small{display:block;font-size:14px;color:var(--soft);font-weight:400}#sh .btn.go small{color:inherit}#sh .btn.w{margin-top:8px}#bkr section{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}#bkr[hidden]{display:none}#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#fff6f1;padding:24px;text-align:center;z-index:99;font-size:18px}.cfb{border-top:1.5px solid #ecdceb;padding:8px 0}.cfb p{white-space:pre-wrap;max-height:30vh;overflow:auto}
 @media(min-width:1200px){#kbx{grid-column:1/-1}}
 .box:has(>#today:empty),.dr:has(#dots:empty){display:none}
+
+/* ══ 돌아보기 ══ */
+.rb-g{display:grid;gap:10px;margin-top:10px}.rb-c{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column}.rb-c.rb-sl{background:#ece7ff;--rb:#7a63cf;--rt:#4b3a94}.rb-c.rb-st{background:#e2f7da;--rb:#3f8f4c;--rt:#2b6b3a}.rb-c.rb-mo{background:#fff1d2;--rb:#b97a12;--rt:#77500c}
+.rb-c h3{margin:0;font-size:17px;font-weight:700;color:var(--rt);display:flex;align-items:center;gap:6px}.rb-c h3 img{width:22px}.rb-c .cap{color:#5b4d5f}.rb-a{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-top:4px}.rb-a small{font-size:14px;color:#5b4d5f}.rb-a b{font-size:23px;line-height:1.3}
+.rb-p{display:flex;height:84px;margin-top:10px;border-bottom:1.5px solid #5d404833;cursor:pointer;touch-action:pan-y}.rb-p i{flex:1;display:flex;align-items:flex-end;padding:0 1px;border-radius:4px 4px 0 0}.rb-p u{flex:1;max-width:14px;margin:0 auto;background:var(--rb);border-radius:4px 4px 0 0}.rb-p .on{background:#ffffffb8}
+.rb-x{display:flex;justify-content:space-between;font-size:13px;color:#5b4d5f;margin-top:2px}.rb-s{font-size:15px;margin-top:4px;min-height:23px}
+.rb-c ul{margin-top:6px}.rb-c li{display:grid;grid-template-columns:36px 68px 1fr 38px;align-items:center;gap:8px;min-height:36px;font-size:15px}.rb-c li img{width:34px;filter:saturate(1.35)}.rb-c li i{display:block}.rb-c li u{display:block;height:10px;background:var(--rb);border-radius:0 4px 4px 0}.rb-c li b{text-align:right}
+@media(min-width:900px){#rbx{grid-column:1/-1}.rb-g{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-mo{grid-column:1/-1}}
+@media(min-width:1200px){.rb-c ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
+/* 걸음: 가운데 숫자를 누르면 바로 적는다 */
+#stv em{border-bottom:2px dotted #cf9fc0;padding-bottom:2px}
