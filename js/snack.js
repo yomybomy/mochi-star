@@ -66,7 +66,7 @@ function skPlan(){const P=SK.pl,A=(AMT[P.u]||[1/2,1,2,3,4,5,6]),g=(k,t)=>`<p cla
   sheet(`<h2>${esc(fdef(P.f).n)} 계획</h2><p class="cap">내가 정하는 양이에요. 권장량이 아니에요. 한 번 정하면 다음에도 써요.</p><div class="qs qg">${units(P.f,P.u).slice(0,5).map(u=>`<button data-a="skpu" data-u="${esc(u)}" aria-pressed="${u===P.u}">${esc(u)}</button>`).join('')}</div>${g('one','한 번 먹을 양')}${g('day','하루 기준')}<p class="er" id="er" role="alert"></p><div class="row"><button class="btn go g" data-a="skpok">저장</button><button class="btn" data-a="skback">닫기</button></div>`)}
 /* 고치기는 모두 여기로. 바로 전 상태를 남겨 되돌린다 */
 function skPut(f,t){const{k,m}=SK,o=JSON.stringify(skE()),e=cp(skE());f(e.items);S.meals[k][m]={...e,items:e.items.map(itm)};save();SK.undo=t?{j:o,n:JSON.stringify(S.meals[k][m]),t}:null;skSync()}
-const skSync=()=>{slots();gfBar();if(tabOn('log'))logDraw()},skAdd=(L,i,q,u)=>{const x=L[i];if(x&&!vagueOf(x)&&x.u===u)x.q=r3(x.q+q);else if(x&&vagueOf(x)==='range'&&x.u===u&&Number.isInteger(q)&&+x.a[2]+q<=9)x.a=`${+x.a[0]+q}~${+x.a[2]+q}`;else L.push({f:SK.ask?SK.ask.f:x.f,q,u})};
+const skSync=()=>{slots();gfBar();if(tabOn('log'))logDraw();if(tabOn('cal'))calDraw()},skAdd=(L,i,q,u)=>{const x=L[i];if(x&&!vagueOf(x)&&x.u===u)x.q=r3(x.q+q);else if(x&&vagueOf(x)==='range'&&x.u===u&&Number.isInteger(q)&&+x.a[2]+q<=9)x.a=`${+x.a[0]+q}~${+x.a[2]+q}`;else L.push({f:SK.ask?SK.ask.f:x.f,q,u})};
 Object.assign(ACT,{
   skx:()=>{SK=null;close()},skback:()=>{SK.mode='p';SK.ask=null;SK.all=0;skDraw()},
   skmore:d=>{const i=+d.n,x=skE().items[i],q=oneOf(x.u);SK.ask=null;SK.foc=i;skPut(L=>skAdd(L,i,q,x.u),`${fdef(x.f).n} ${amt(q,x.u)} 더 적었어요`);skDraw()},
