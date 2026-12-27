@@ -9,7 +9,7 @@ const ZUMBA=()=>({id:'zumba',n:'줌바',ic:'note',t:'n',g:30,u:'분',st:10,days:
 const SEED=()=>({v:1,tab:'home',gv:3,goals:MINE(),log:{},got:{},meals:{},foods:[],favf:[],diary:{},wgot:{},own:{},wear:{},put:{},pals:{},fx:'',sleep:{},ex:{},plan:{},info:{},lamp:null,deco:0,cur:0,wishes:[],done:[]});
 let S=SEED();S.gv=3;{const s=window.BOOT&&BOOT.s;if(s)S={...S,gv:1,...s,look:undefined}}
 const wideQ=matchMedia('(min-width:900px)'),wide=()=>wideQ.matches,tabOn=t=>wide()||S.tab===t;
-const save=()=>{try{DT=1}catch(e){}S.rv=Math.max(Date.now(),(S.rv||0)+1);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}return save.kv?save.kv(ok):ok};
+const save=()=>{try{DT=1;mdSoon()}catch(e){}S.rv=Math.max(Date.now(),(S.rv||0)+1);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}return save.kv?save.kv(ok):ok};
 const mq=matchMedia('(prefers-reduced-motion:reduce)');let calm=mq.matches;mq.addEventListener&&mq.addEventListener('change',()=>{calm=mq.matches;R.forEach(r=>r.m.calm=calm)});
 const roll=()=>S.wishes.forEach(w=>w.s=w.s||{});
 const lg=w=>w.link?S.goals.find(g=>g.id===w.link&&!g.to):null,rd=w=>Object.keys(w.s).filter(k=>w.s[k]===1).sort(),actN=w=>lg(w)?.n||w.a,tdone=w=>{const g=lg(w);return g?isDone(g):!!w.s[today()]},stOf=w=>w.p<w.g&&rd(w).length?'ready':w.s[today()]===2?'given':'';

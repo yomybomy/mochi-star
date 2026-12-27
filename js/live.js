@@ -14,7 +14,7 @@ const MNC={},mnArt=(c,e,up)=>MNC[c+e+up]||(MNC[c+e+up]=paint(19,20,b=>{b.part([[
   if(e==='open')b.r(7,9,1,2,EYE).r(11,9,1,2,EYE);else if(e==='happy')b.p(6,10,EYE).p(7,9,EYE).p(8,10,EYE).p(10,10,EYE).p(11,9,EYE).p(12,10,EYE);else b.r(6,10,2,1,EYE).r(11,10,2,1,EYE);b.p(5,11,BL2).p(6,11,BL2).p(12,11,BL2).p(13,11,BL2).p(9,11,'#f79bb0');b.r(9,4,1,2,'#8bbf78').r(7,3,2,1,'#bbe59c').r(10,3,2,1,'#bbe59c').p(7,2,'#d3f293').p(11,2,'#d3f293');b.outline(LINE)}));
 const mnFix=(X,Y)=>{const mx=88+(HM?HM.m.x.p:0);if(Y>140&&X>24&&X<70)[X,Y]=X<46?[24,137]:[71,Y];if(Y>140&&Math.abs(X-mx)<19)X=mx+(X<mx&&mx-19>70?-20:20);const c=isleClamp(X,Y);return[clamp(c[0],22,146),c[1]]},mnGo=o=>{[o.tx,o.ty]=mnFix(o.x+rnd(-34,34),clamp(o.y+rnd(-9,9),130,152))},mnHop=(o,v=60)=>{o.v=v;o.h=.1;o.sx=o.sy=0;o.tx=null;o.gl=1.5};
 function minis(dt){const D=dfL.filter(f=>f.d).slice(0,5),K=new Set(D.map(f=>f.id)),mx=88+HM.m.x.p,T=HM.m.t,nt=part()==='night';for(const id in MN)if(!K.has(id))delete MN[id];
-  D.forEach((f,i)=>{let o=MN[f.id];if(!o){if((DFS[f.id]||0)<1)return;o=MN[f.id]={x:f.x,y:f.y-3,h:.1,v:minis.on?88:0,gl:minis.on?2:0,w:rnd(.6,3),bl:rnd(1,4),c:DFA[hsh(f.id)%6][0]};if(!minis.on){[o.x,o.y]=mnFix(rnd(30,140),rnd(131,152));o.h=0}}
+  D.forEach((f,i)=>{let o=MN[f.id];if(!o){if((DFS[f.id]||0)<1||DLV.some(q=>q.id===f.id))return;o=MN[f.id]={x:f.x,y:f.y-3,h:.1,v:minis.on?88:0,gl:minis.on?2:0,w:rnd(.6,3),bl:rnd(1,4),c:DFA[hsh(f.id)%6][0]};if(!minis.on){[o.x,o.y]=mnFix(rnd(30,140),rnd(131,152));o.h=0}}
     o.w-=dt;o.bl-=dt;o.gl-=dt;if(o.bl<-.12)o.bl=rnd(2,6);if(calm){o.h=0;return}
     if(PRD>0){const a=T*1.5+i*6.283/D.length;o.tx=clamp(mx+Math.cos(a)*40,20,150);o.ty=143+Math.sin(a)*9;o.gl=.4}else if(o.w<0){o.w=nt?rnd(8,20):rnd(2.5,8);if(HM.m.pet>0&&Math.random()<.7){o.tx=mx+(o.x<mx?-30:30);o.ty=149}else mnGo(o)}
     if(o.h<=0&&o.tx!=null){const q=Math.hypot(o.tx-o.x,o.ty-o.y);if(q<1.2)o.tx=null;else{const s=Math.min(PRD>0?9:4.5,q);o.sx=(o.tx-o.x)/q*s;o.sy=(o.ty-o.y)/q*s;o.v=PRD>0?44:34;o.h=.1}}
@@ -25,7 +25,7 @@ function liveStep(dt){const T=HM.m.t,p=part(),k=today();if(liveDay!==k){liveDay=
   if((dfT-=dt)<0||minis.dirty){dfT=.3;minis.dirty=0;const was=dfL.length&&dfL.every(f=>f.d);dfL=dfList();if(!minis.on)dfL.forEach(f=>f.d&&(DFS[f.id]=1));else if(!was&&dfL.length>1&&dfL.every(f=>f.d)&&!calm)PRD=7}
   dfL.forEach(f=>{const g=DFS[f.id]||0;if(f.d&&g<1){DFS[f.id]=calm?1:Math.min(1,g+dt*1.5);if(DFS[f.id]>=1)lpz(f.x,f.y-9,8,[DFA[hsh(f.id)%6][0],DFA[hsh(f.id)%6][1],'#fff3b0'],{s:20,u:22,g:24,l:1.1})}else if(!f.d&&g)DFS[f.id]=0});
   PRD=Math.max(0,PRD-dt);minis(dt);HDO=Math.max(0,HDO-dt);LTR=Math.max(0,LTR-dt);WND.k=Math.max(0,WND.k-dt*1.6);for(const i in PK)if((PK[i]-=dt)<=0)delete PK[i];RP=RP.filter(r=>(r.t+=dt)<1.4);LPT=LPT.filter(o=>{o.vy+=o.g*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;return(o.l-=dt)>0});
-  if(calm)return;
+  if(calm)return;dlvStep(dt);
   WND.g=Math.max(0,WND.g-dt*.35);if((WND.at-=dt)<0){WND.at=rnd(11,20);WND.g=1;for(let i=0;i<6;i++)WP.push({x:rnd(-50,-4),y:rnd(66,132),p:rnd(0,6),v:rnd(26,38),c:['#ffd5e0','#ff9fb8','#ffc3d2'][i%3]})}
   WP=WP.filter(o=>{o.x+=o.v*dt;o.y+=(5+Math.sin(T*2+o.p)*9)*dt;return o.x<IW+4});
   // 새 떼는 낮에, 별똥별은 밤에
@@ -45,6 +45,7 @@ function liveThings(x,by){const L=[],T=HM.m.t,p=part(),S1=calm?0:1;if(!liveFlo||
   if(FSH.t>=0)L.push([147.5,()=>{const k=FSH.t/.8;x.save();x.translate(Math.round(FSH.x+k*8),Math.round(147+by-Math.sin(k*3.14)*17));x.rotate((k-.5)*2.2);x.drawImage(FISH,-6,-4);x.restore()}]);
   if(SQ.s)L.push([133,()=>{const r=SQ.s!==2,h=r&&!calm?Math.abs(Math.sin(SQ.x*.38))*4:SQ.j>0?Math.sin(Math.min(1,SQ.j*2.4)*3.14)*7:0,X=Math.round(SQ.x),Y=Math.round(133+by-h);SQ.j=Math.max(0,(SQ.j||0)-.03);x.fillStyle='rgba(50,60,70,.17)';x.fillRect(X-6,133+by,13,1);x.save();x.translate(X,Y);if(SQ.s===3)x.scale(-1,1);x.drawImage(sqArt[r?(SQ.x>>2)&1:0],-10,-16);if(SQ.s===2)x.drawImage(ACORN,5,-9+(Math.sin(T*16)>0?1:0));x.restore()}]);
   for(const id in MN){const o=MN[id],nt=p==='night'&&PRD<=0&&o.gl<=0&&o.h<=0;L.push([o.y,()=>{const X=Math.round(o.x),Y=Math.round(o.y-o.h)+by;x.fillStyle='rgba(50,60,70,.17)';x.fillRect(X-5,Math.round(o.y)+by-1,11,2);x.drawImage(mnArt(o.c,o.gl>0?'happy':nt||o.bl<0?'shut':'open',o.h>1.5?1:0),X-9,Y-19)}])}
+  L.push(...dlvThings(x,by));
   dfL.forEach((f,i)=>L.push([156+i*.01,()=>{const g=DFS[f.id]||0,X=Math.round(f.x),Y=Math.round(f.y)+by+hop1('f'+f.id),s=wd(f.x+20,g>=1?1:.6),a=dfArt(f.id,g>0?1:0),z=g>0?(g<1?.35+.8*Math.sin(g*2.1):1):1;if(z!==1){const w=11*z,h=13*z;x.drawImage(a,Math.round(X-w/2),Math.round(Y-h+2),Math.round(w),Math.round(h))}else{x.drawImage(a,0,8,11,5,X-5,Y-3,11,5);x.drawImage(a,0,0,11,8,X-5+s,Y-11,11,8)}}]));
   return L}
 function liveFront(x,by){const T=HM.m.t;WP.forEach(o=>{const f=Math.sin(T*5+o.p)>0;x.fillStyle=o.c;x.fillRect(Math.round(o.x),Math.round(o.y),f?3:2,f?1:2)});LPT.forEach(o=>{x.globalAlpha=Math.min(1,o.l/o.m*1.8);x.fillStyle=o.c;if(o.z===9){x.beginPath();x.ellipse(o.x,o.y,5,6,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(Math.round(o.x-3),Math.round(o.y-3),2,2)}else x.fillRect(Math.round(o.x),Math.round(o.y),o.z,o.z)});x.globalAlpha=1;
