@@ -18,9 +18,15 @@ const dlvThings=(x,by)=>DLV.map(o=>[o.y+.2,()=>{const X=Math.round(o.x),Y=Math.r
 
 /* 이번 주 메달을 새로 받은 순간 한 번만 보여 준다. 취소했다 다시 해도 같은 주에는 되풀이하지 않는다 */
 let MDV=null,MDQ=[],mdT=0,mdC=0;const mdNow=()=>{const W=wkOf(today());return{w:W[0],M:WM.map(m=>W.some(m[2]))}};
-const mdBase=()=>{if(!MDV)MDV=mdNow()},mdSoon=()=>{clearTimeout(mdC);mdC=setTimeout(mdCheck,260)};
-function mdCheck(){if(!MDV)return mdBase();const n=mdNow();if(n.w!==MDV.w)MDV={w:n.w,M:WM.map(()=>false)};n.M.forEach((v,i)=>{if(v&&!MDV.M[i]){MDV.M[i]=true;MDQ.push(i)}});if(MDQ.length&&!mdT)mdT=setTimeout(mdShow,calm?200:900)}
+const MDK='mochi-star-medal',mdKeep=()=>{try{localStorage.setItem(MDK,JSON.stringify(MDV))}catch(e){}},mdBase=()=>{if(MDV)return;MDV=mdNow();try{const o=JSON.parse(localStorage.getItem(MDK));if(o&&o.w===MDV.w&&Array.isArray(o.M))MDV.M=MDV.M.map((v,i)=>v||o.M[i]===true)}catch(e){}},mdSoon=()=>{clearTimeout(mdC);mdC=setTimeout(mdCheck,260)};
+function mdCheck(){if(!MDV)return mdBase();const n=mdNow();if(n.w!==MDV.w)MDV={w:n.w,M:WM.map(()=>false)};n.M.forEach((v,i)=>{if(v&&!MDV.M[i]){MDV.M[i]=true;MDQ.push(i)}});if(MDQ.length)mdKeep();if(MDQ.length&&!mdT)mdT=setTimeout(mdShow,calm?200:900)}
 const mdBusy=()=>!$('sh').hidden||T||WR||won||busy||drag||!$('gfp').hidden||DLV.some(o=>!o.end)||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName);
+/* 섬이 보이면 모찌를 가리지 않게 그 아래에 띄운다 */
+function mdPut(c){c.style.cssText='';if(!wide()&&S.tab!=='home')return;c.style.cssText='position:absolute;left:8px;top:0';const r=$('hstage').getBoundingClientRect(),y=clamp(r.bottom-6,12,Math.max(12,innerHeight-c.offsetHeight-(wide()?16:96)));if(r.bottom<60)return c.style.cssText='';c.style.cssText=`position:absolute;top:${y}px;width:${c.offsetWidth}px;left:${clamp(r.x+r.width/2-c.offsetWidth/2,8,innerWidth-c.offsetWidth-8)}px`}
 function mdShow(){mdT=0;if(!MDQ.length)return;if(mdBusy()||document.hidden)return mdT=setTimeout(mdShow,500);const now=mdNow(),L=MDQ.splice(0).filter(i=>now.M[i]);if(!L.length)return;const e=$('mdp'),n=now.M.filter(Boolean).length;
   e.innerHTML=`<div class="mdc"><div class="mdr">${L.map((i,j)=>`<span class="md0" style="animation-delay:${j*.12}s"><img src="${medalImg('m')}" alt=""><img src="${icon(WM[i][0])}" alt=""></span>`).join('')}</div><b>${L.map(i=>WM[i][1]).join('·')} 메달이 반짝!</b><small>${n===WM.length?'이번 주 메달을 다 모았어요':`이번 주 메달 ${n}개째`}</small></div>`;
-  e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');if(!calm){const b=e.firstChild.getBoundingClientRect();confetti(b.x+b.width/2,b.y+b.height*.4,n===WM.length?40:20)}if((wide()||S.tab==='home')&&HM&&!HM.m.act){HM.go=null;HM.m.do('joy')}clearTimeout(mdShow.t);mdShow.t=setTimeout(()=>{e.hidden=true},3000)}
+  e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');mdPut(e.firstChild);if(!calm){const b=e.firstChild.getBoundingClientRect();confetti(b.x+b.width/2,b.y+b.height*.4,n===WM.length?40:20)}if((wide()||S.tab==='home')&&HM&&!HM.m.act){HM.go=null;HM.m.do('joy')}clearTimeout(mdShow.t);mdShow.t=setTimeout(()=>{e.hidden=true},3000)}
+
+/* 꼬마를 누르면 꼬마가 직접 말한다. 말풍선은 꼬마 머리 위를 따라다닌다 */
+let MSY=null;const mnSay=(id,t)=>{const e=$('mtalk');MSY={id,t:2.4};e.textContent=t;e.hidden=false;$('talk').classList.remove('on');talkT=Math.max(talkT,5);mnTalk(0)};
+function mnTalk(dt){if(!MSY)return;const e=$('mtalk'),o=DLV.find(q=>q.id===MSY.id)||MN[MSY.id];if((MSY.t-=dt)<=0||!o){MSY=null;e.hidden=true;return}const r=HM.c.getBoundingClientRect(),s=e.offsetParent.getBoundingClientRect(),z=r.width/IW,w=e.offsetWidth/2,X=r.x-s.x+o.x*z,x=clamp(X+(o.x<88+HM.m.x.p?-1:1)*(w-16),w+6,s.width-w-6);e.style.left=x+'px';e.style.top=r.y-s.y+(o.y-o.h-(o.s===1?34:20))*z-5+'px';e.style.setProperty('--tx',clamp(X-x,12-w,w-12)+'px')}

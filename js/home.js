@@ -5,7 +5,8 @@ const pick=a=>a[Math.random()*a.length|0];
 const LINE_={dawn:['좋은 아침','잘 잤어?','오늘도 천천히'],day:['여기 있어','햇볕이 따뜻해','쓰다듬어 줘'],dusk:['노을이 예쁘다','오늘 어땠어?','이제 좀 쉬자'],night:['별이 떴어','포근해','잘 자, 내일 봐']};
 let talkT=5;const talk=(t,s=3.2)=>{const e=$('talk');e.textContent=t;e.classList.add('on');talkT=s};
 const dayLog=(k=today())=>S.log[k]||(S.log[k]={});
-function mood(){const m=HM.m,a=m.act?.n,p=part();let t=m.pet>0?'기분이 몽글몽글해요':a==='doze'?'꾸벅꾸벅 졸고 있어요':a==='yawn'?'하품이 나왔어요':a==='excited'||a==='party'?'신이 났어요':a==='sip'?'물을 마시고 있어요':a==='eat'?'냠냠 먹고 있어요':a==='squat'?'같이 운동하고 있어요':a==='joy'?'같이 기뻐하고 있어요':a==='look'?'두리번거리고 있어요':HM.go!=null?'총총 걸어가요':p==='night'?'포근하게 쉬고 있어요':'느긋하게 놀고 있어요';if(HM.md!==t&&(HM.mt=(HM.mt||0)-1)<=0){HM.md=t;HM.mt=24;$('mood').textContent=t}}
+/* 지금 기분: 화면에 늘 띄우지 않고, 모찌를 톡 누르면 직접 말한다 */
+const MSAY={pet:'기분이 몽글몽글해',doze:'앗, 깜빡 졸았어',yawn:'하암, 하품이 나왔어',excited:'신난다!',party:'신난다!',sip:'물 마시는 중이야',eat:'냠냠, 맛있어',squat:'같이 운동하는 중이야',joy:'나도 정말 기뻐',look:'뭐가 있나 보고 있었어',walk:'총총 산책 중이야',night:'포근하게 쉬고 있어',rest:'느긋하게 놀고 있어'},moodK=()=>{const m=HM.m,a=m.act?.n;return MSAY[a]?a:m.pet>0?'pet':HM.go!=null?'walk':part()==='night'?'night':'rest'};
 function home(full){if(!HM){const c=$('room'),m=new Mochi(IW,IH,FL);HM={c,x:c.getContext('2d'),m,go:null,wan:7,ball:{x:116,gy:149,y:0,v:0,vy:0,a:0},hit:document.querySelector('[data-i="h"]')};m.theme='none';m.onfx=(k,n)=>fxAt(HM,k,n)}
   HM.m.calm=calm;day0=today();mdBase();if(full){HM.m.step(.03);homeDraw()}
   const d=new Date();$('ttl').textContent=wide()||S.tab==='home'?`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`:({log:'기록',wish:'소원',gift:'모으기',cal:'달력'})[S.tab];$('n-deco').textContent=S.deco;goals()}
@@ -15,7 +16,7 @@ function homeStep(dt){const h=HM,m=h.m,b=h.ball;
   if(b.v||b.y||b.vy){b.x+=b.v*dt;b.a+=b.v*dt*.18;b.vy-=230*dt;b.y+=b.vy*dt;if(b.y<=0){b.y=0;b.vy=b.vy<-22?-b.vy*.55:0;b.v*=.86}b.v*=1-dt*.9;if(b.x<66||b.x>142){b.x=clamp(b.x,66,142);b.v*=-.8}if(!b.y&&!b.vy&&Math.abs(b.v)<5)b.v=0}
   document.body.classList.toggle('nt',part()==='night');
   if((talkT-=dt)<0){const e=$('talk');if(e.classList.contains('on')){e.classList.remove('on');talkT=rnd(7,14)}else if(!m.act)talk(pick(LINE_[part()]))}
-  if(!calm&&Math.random()<dt*.12)petals(1);m.theme=(m.sip>.1&&!m.food)||m.act?.n==='sip'?'cup':'none';m.step(dt);palsStep(dt);bubStep(dt);liveStep(dt);gfThings.sw=Math.max(0,(gfThings.sw||0)-dt*.25);homeDraw(dt);mood()}
+  if(!calm&&Math.random()<dt*.12)petals(1);m.theme=(m.sip>.1&&!m.food)||m.act?.n==='sip'?'cup':'none';m.step(dt);palsStep(dt);bubStep(dt);liveStep(dt);gfThings.sw=Math.max(0,(gfThings.sw||0)-dt*.25);homeDraw(dt)}
 $('hstage').addEventListener('click',e=>{if(e.target.closest('.hit,#bub,header,#gfp'))return;const p=spot(HM,e),b=HM.ball,m=HM.m;for(const id in PM){const o=PM[id];if(Math.abs(p.x-o.x)<14&&p.y>o.y-32&&p.y<o.y+3){palHop(id);const r=HM.c.getBoundingClientRect(),z=r.width/IW;for(let i=0;i<2;i++)P.push({k:'h',x:r.x+(o.x+rnd(-8,8))*z,y:r.y+(o.y-30)*z,vx:rnd(-10,10),vy:rnd(-40,-26),l:1.1,m:1.1,g:0});return}}
   if(liveTap(p))return;
   if(p.x>124&&p.x<168&&p.y>86&&p.y<137){S.lamp=!lampOn();save();homeDraw();return}
