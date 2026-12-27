@@ -1,5 +1,5 @@
 /* 기록을 먼저 연 다음 앱을 시작한다. 기록을 열지 못했는데 빈 앱이 켜져서 덮어쓰는 일을 막는다 */
-(()=>{const FILES=['mochi','scenes','wish','food','detail','island','shop','home','log','meal','snack','look','life','gift','cal','garden','kitchen','live','store','pwa'];
+(()=>{const FILES=['mochi','scenes','wish','food','detail','est','island','shop','home','log','meal','snack','look','life','gift','cal','garden','kitchen','live','store','pwa'];
 const LSK='mochi-star';let ls=null;try{ls=JSON.parse(localStorage.getItem(LSK))}catch(e){}
 window.MDB=new Promise((ok,no)=>{try{const r=indexedDB.open('mochi-star',1);r.onupgradeneeded=()=>{for(const n of['ph','kv','snap'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>d.close();ok(d)};r.onerror=()=>no(r.error);r.onblocked=()=>{window.MBLOCK=1}}catch(e){no(e)}});
 const get=k=>MDB.then(d=>new Promise((ok,no)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));

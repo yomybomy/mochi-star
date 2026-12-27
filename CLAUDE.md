@@ -28,7 +28,7 @@
 빌드 도구 없는 HTML/CSS/JS다. 모든 경로는 상대 경로다.
 
 - `app.js`: 기록(IndexedDB)을 먼저 연 뒤 `js/`의 파일을 순서대로 불러온다.
-- `js/mochi.js` 모찌와 도트 그리기, `scenes.js` 아이콘과 소원 배경, `wish.js` 상태 `S`와 소원 탭, `home.js` 목표, `log.js` 기록과 일기, `life.js` 잠·걸음·운동, `food.js` 음식, `meal.js`·`kitchen.js` 식탁과 PC 일기장, `island.js`·`live.js`·`garden.js` 섬, `shop.js`·`gift.js` 모으기, `cal.js` 달력, `store.js` 저장·백업·합치기, `pwa.js` 오프라인과 업데이트.
+- `js/mochi.js` 모찌와 도트 그리기, `scenes.js` 아이콘과 소원 배경, `wish.js` 상태 `S`와 소원 탭, `home.js` 목표, `log.js` 기록과 일기, `life.js` 잠·걸음·운동, `food.js` 음식, `est.js` 탄수화물·단백질·지방 어림값(식약처 공개 자료를 옮긴 표), `meal.js`·`kitchen.js` 식탁과 PC 일기장, `island.js`·`live.js`·`garden.js` 섬, `shop.js`·`gift.js` 모으기, `cal.js` 달력, `store.js` 저장·백업·합치기, `pwa.js` 오프라인과 업데이트.
 - 모두 전역 스크립트라 **최상위 이름이 파일끼리 겹치면 앱이 켜지지 않는다.** 새 이름은 먼저 검색한다.
 - 900px 이상은 PC 화면(왼쪽 모찌, 오른쪽 기록~달력)이다.
 
